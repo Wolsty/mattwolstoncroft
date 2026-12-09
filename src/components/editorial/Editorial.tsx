@@ -104,15 +104,12 @@ export function Icon({ name }: { name: IconName }) {
 
 export type NavLink = { href: string; label: string };
 
-/** Sticky top bar: the name in BL Arctic (links home), section links, one aside link. */
+/** Sticky top bar: section links on the left, one aside link on the right. */
 export function TopNav({ nav, aside }: { nav: NavLink[]; aside?: NavLink }) {
   return (
     <header className={s.nav}>
       <div className={s.navInner}>
         <div className={s.navLeft}>
-          <Link href="/" className={cx("display", s.navName)}>
-            Matthew Wolstoncroft
-          </Link>
           <nav className={s.navLinks} aria-label="On this page">
             {nav.map((n) => (
               <a key={n.href} href={n.href}>
@@ -314,7 +311,12 @@ export function Cards({ items }: { items: CardItem[] }) {
   return (
     <div className={s.cards}>
       {items.map((c) => (
-        <Link key={c.href} href={c.href} className={s.card}>
+        <Link
+          key={c.href}
+          href={c.href}
+          className={s.card}
+          {...(c.href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})}
+        >
           {c.image ? (
             <div className={s.cardMedia}>
               <Image src={c.image.src} alt={c.image.alt} fill sizes="(min-width: 768px) 560px, 100vw" />

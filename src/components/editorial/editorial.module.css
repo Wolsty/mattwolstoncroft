@@ -90,7 +90,7 @@
 }
 
 .navLinks {
-  display: none;
+  display: flex;
   gap: 28px;
   overflow-x: auto;
   scrollbar-width: none;
@@ -117,9 +117,6 @@
 @media (min-width: 900px) {
   .navAside {
     display: block;
-  }
-  .navLinks {
-    display: flex;
   }
 }
 
@@ -232,7 +229,7 @@
   font-size: 14px;
   line-height: 20px;
   letter-spacing: 0.025em;
-  color: var(--red);
+  color: var(--ink-55);
   margin: 0 0 16px;
 }
 
@@ -241,7 +238,8 @@
   height: 14px;
 }
 
-.dark .eyebrow {
+.dark .eyebrow,
+.night .eyebrow {
   color: rgba(255, 255, 255, 0.6);
 }
 

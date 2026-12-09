@@ -14,6 +14,33 @@ import {
 } from "@/components/editorial/Editorial";
 import s from "@/components/editorial/editorial.module.css";
 
+const PROJECTS: CardItem[] = [
+  {
+    href: "https://www.backroadready.com",
+    title: "Backroad Ready",
+    kicker: "Live · Product, design and agent systems",
+    tag: "Autonomous agents",
+    text: "Wildfire readiness and backup power planning for homes in the rural West. Agents research and publish two new guides a week, re-check gear stock and ship dates every week, and send a weekly performance report. The power planner routes quote requests to a local electrician.",
+    image: {
+      src: "/images/projects/backroadready.jpg",
+      alt: "Backroad Ready homepage: everyday prepping for outages and fire season.",
+    },
+    linkLabel: "Visit the site",
+  },
+  {
+    href: "https://www.guiderates.com",
+    title: "GuideRates",
+    kicker: "Live · Product, design and agent systems",
+    tag: "Autonomous agents",
+    text: "A directory of Montana hunting and fishing outfitters with the prices they publish. Each month, agents re-verify prices against every outfitter's own site, apply removal requests, ship the changes through a preview check, and report on traffic and leads.",
+    image: {
+      src: "/images/projects/guiderates.jpg",
+      alt: "GuideRates homepage: see the price before you call.",
+    },
+    linkLabel: "Visit the site",
+  },
+];
+
 const WORK: CardItem[] = [
   {
     href: "/labnotes",
@@ -71,6 +98,7 @@ export function Home() {
       nav={[
         { href: "#about", label: "About" },
         { href: "#work", label: "Work" },
+        { href: "#projects", label: "Projects" },
         { href: "#featured", label: "Engineering" },
         { href: "#contact", label: "Contact" },
       ]}
@@ -122,7 +150,17 @@ export function Home() {
         <Cards items={WORK} />
       </Section>
 
-      <Section id="featured" tone="gray" grid>
+      <Section id="projects" tone="gray" grid>
+        <Eyebrow icon="repeat">Other projects</Eyebrow>
+        <H2>Products that run themselves.</H2>
+        <Intro>
+          Fully autonomous, agent-run products. AI agents research, publish, maintain and report on a schedule, so the
+          day-to-day work happens without anyone at the keyboard.
+        </Intro>
+        <Cards items={PROJECTS} />
+      </Section>
+
+      <Section id="featured" grid>
         <Eyebrow icon="code">Featured · Engineering</Eyebrow>
         <H2 wide>Teaching a machine to grade fairly.</H2>
         <Intro>
