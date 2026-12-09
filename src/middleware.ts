@@ -64,9 +64,9 @@ export async function middleware(req: NextRequest) {
 export const config = {
   matcher: [
     // Everything except: _next internals, favicon, static folders, login page,
-    // the auth API routes, and the public shareable readout page
-    // (/seekwell/weekly-readout) which is intentionally accessible without
-    // the site password.
-    "/((?!_next/static|_next/image|favicon.ico|images/|fonts/|login|api/auth|seekwell/weekly-readout).*)",
+    // the auth API routes, and the intentionally public pages: the shareable
+    // readout (/seekwell/weekly-readout), the offer page (/work-with-me) and the
+    // two LabNotes case studies it links to (/labnotes, /llm-judge).
+    "/((?!_next/static|_next/image|favicon.ico|images/|fonts/|login|api/auth|seekwell/weekly-readout|work-with-me|labnotes|llm-judge).*)",
   ],
 };
