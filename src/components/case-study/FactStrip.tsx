@@ -19,11 +19,18 @@ export function FactStrip({ facts }: { facts: Fact[] }) {
           <dt className="meta order-2 mt-2" style={{ lineHeight: 1.35 }}>
             {f.label}
           </dt>
-          <dd
-            className="font-display order-1 m-0"
-            style={{ fontSize: "clamp(1.75rem, 3vw, 2.5rem)", lineHeight: 1 }}
-          >
-            {f.value}
+          <dd className="order-1 m-0">
+            <span
+              className="relative inline-block pb-2"
+              style={{ fontSize: "clamp(1.75rem, 3vw, 2.5rem)", lineHeight: 1.1, letterSpacing: "-0.02em" }}
+            >
+              {f.value}
+              <span
+                aria-hidden
+                className="absolute bottom-0 left-0"
+                style={{ width: "2rem", height: 2, background: "var(--accent)" }}
+              />
+            </span>
           </dd>
         </div>
       ))}

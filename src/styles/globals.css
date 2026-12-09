@@ -217,3 +217,169 @@
     font-weight: 400;
   }
 }
+
+/* ------------------------------------------------------------------------
+ * Portfolio scope (Dec 2026): light editorial look in Nunito, red accent.
+ * Applied by a `.portfolio` wrapper on the home page, case studies, login,
+ * contact modal and command palette. The family tree and the Atlas never
+ * get this class, so they keep the warm-paper tokens above unchanged.
+ * BL Arctic (--font-display, the `.display` class) is kept for the name only.
+ * ---------------------------------------------------------------------- */
+.portfolio {
+  --bg: #ffffff;
+  --bg-subtle: #fafafa;
+  --fg: #171717;
+  --fg-muted: #6b6b6b;
+  --fg-error: #c10007;
+  --rule: rgba(0, 0, 0, 0.1);
+  --rule-strong: rgba(0, 0, 0, 0.2);
+  --accent: #e7000b;
+  --card: #ffffff;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 12px 32px -12px rgba(0, 0, 0, 0.18);
+  --overlay: rgba(0, 0, 0, 0.45);
+  --font-heading: var(--font-editorial);
+  --font-body: var(--font-editorial);
+  --type-h1: clamp(3rem, 7.4vw, 6rem);
+  --type-h2: clamp(2rem, 3.8vw, 2.75rem);
+  --type-h3: clamp(1.25rem, 1.8vw, 1.375rem);
+  --type-tension: clamp(1.25rem, 1.9vw, 1.5rem);
+  --type-body: 1.0625rem;
+  --lead-prose: 1.75;
+
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-editorial), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.portfolio h1,
+.portfolio h2,
+.portfolio h3,
+.portfolio h4 {
+  font-weight: 500;
+}
+
+.portfolio h1,
+.portfolio h2 {
+  letter-spacing: -0.025em;
+}
+
+.portfolio h3 {
+  letter-spacing: -0.01em;
+}
+
+.portfolio .display {
+  font-family: var(--font-display), serif;
+  font-weight: 400;
+}
+
+.portfolio .meta {
+  font-family: var(--font-editorial), ui-sans-serif, sans-serif;
+  font-variant-caps: normal;
+  font-size: 0.8125rem;
+  letter-spacing: 0.01em;
+  color: var(--fg-muted);
+}
+
+.portfolio .italic {
+  font-style: normal;
+}
+
+.portfolio ::selection {
+  background: #171717;
+  color: #fff;
+}
+
+.portfolio strong {
+  font-weight: 600;
+}
+
+/* Case-study body: a 680px reading column inside a 1104px frame, so wide
+   figures can break out. */
+.portfolio .case-body {
+  max-width: none;
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: rgba(0, 0, 0, 0.72);
+}
+
+.portfolio .case-body > *:not(figure):not(.wide):not(nav) {
+  max-width: 42.5rem;
+}
+
+.portfolio .case-body h2,
+.portfolio .case-body h3,
+.portfolio .case-body strong {
+  color: var(--fg);
+}
+
+.portfolio .case-body > h2,
+.portfolio .case-body section > h2 {
+  position: relative;
+  font-size: var(--type-h2);
+  line-height: 1.08;
+  margin-top: 7rem;
+  padding-top: 1.5rem;
+  scroll-margin-top: 5rem;
+}
+
+.portfolio .case-body > h2::before,
+.portfolio .case-body section > h2::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 2rem;
+  height: 2px;
+  background: var(--accent);
+}
+
+.portfolio .case-body > h2:first-child {
+  margin-top: 0;
+}
+
+.portfolio .case-body > h2 + p {
+  margin-top: 1.25rem;
+}
+
+.portfolio .case-body > h3,
+.portfolio .case-body section > h3 {
+  font-size: var(--type-h3);
+  line-height: 1.3;
+  margin-top: 3rem;
+}
+
+.portfolio .case-body a:not(.surface-card):not([class*="group"]) {
+  text-decoration: underline;
+  text-decoration-color: rgba(0, 0, 0, 0.25);
+  text-underline-offset: 3px;
+}
+
+.portfolio .case-body a:hover {
+  text-decoration-color: var(--accent);
+}
+
+.portfolio .case-body blockquote {
+  font-size: clamp(1.5rem, 2.8vw, 2rem) !important;
+  line-height: 1.25 !important;
+  letter-spacing: -0.02em;
+  color: var(--fg);
+}
+
+.portfolio .case-body li::marker {
+  color: rgba(0, 0, 0, 0.35);
+}
+
+.portfolio .surface-media,
+.portfolio .surface-card {
+  border-radius: 6px;
+}
+
+.portfolio .surface-media {
+  box-shadow: 0 24px 48px -28px rgba(0, 0, 0, 0.25);
+}
+
+.portfolio .link-underline::after {
+  background: var(--accent);
+}

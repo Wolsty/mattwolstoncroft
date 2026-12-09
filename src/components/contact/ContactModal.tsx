@@ -52,7 +52,8 @@ export function ContactModal() {
       role="dialog"
       aria-modal="true"
       aria-labelledby="contact-modal-heading"
-      className="fixed inset-0 z-50"
+      className="portfolio fixed inset-0 z-50"
+      style={{ background: "transparent" }}
     >
       {/* Backdrop */}
       <div

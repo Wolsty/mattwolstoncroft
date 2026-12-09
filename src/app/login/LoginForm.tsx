@@ -43,9 +43,20 @@ export function LoginForm() {
   return (
     <main
       id="main"
-      className="mx-auto w-full max-w-content px-6 md:px-10"
+      className="portfolio relative min-h-screen w-full overflow-hidden px-6 md:px-10"
     >
-      <section className="flex min-h-[calc(100vh-10rem)] flex-col items-center justify-center py-16">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0"
+        style={{
+          backgroundImage:
+            "linear-gradient(to right, rgba(0,0,0,0.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(0,0,0,0.045) 1px, transparent 1px)",
+          backgroundSize: "100px 100px",
+          maskImage: "radial-gradient(ellipse at 50% 45%, #000 25%, transparent 75%)",
+          WebkitMaskImage: "radial-gradient(ellipse at 50% 45%, #000 25%, transparent 75%)",
+        }}
+      />
+      <section className="relative mx-auto flex min-h-screen max-w-content flex-col items-center justify-center py-16">
         <div className="flex w-full max-w-md flex-col items-center text-center">
           <h1 className="display" style={{ lineHeight: 0.95 }}>
             <span className="block">Matthew</span>

@@ -73,8 +73,24 @@
   gap: 24px;
 }
 
-.navLinks {
+.navLeft {
   display: flex;
+  align-items: center;
+  gap: 32px;
+  min-width: 0;
+}
+
+.navName {
+  font-size: 19px;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: var(--ink) !important;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.navLinks {
+  display: none;
   gap: 28px;
   overflow-x: auto;
   scrollbar-width: none;
@@ -98,9 +114,12 @@
   display: none;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 900px) {
   .navAside {
     display: block;
+  }
+  .navLinks {
+    display: flex;
   }
 }
 
@@ -147,6 +166,19 @@
   letter-spacing: -0.025em;
   max-width: 15ch;
   margin-bottom: 48px !important;
+}
+
+.heroCompact {
+  min-height: 0;
+  padding: 120px 0 48px;
+}
+
+.h1Name {
+  font-size: clamp(3.5rem, 9vw, 7.5rem);
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  max-width: none;
+  font-weight: 400;
 }
 
 .lead {
@@ -765,4 +797,20 @@ a.card:hover {
   border-radius: 50%;
   object-fit: cover;
   margin: 8px 0 28px;
+}
+
+.btnDark {
+  background: var(--ink);
+  color: #fff !important;
+}
+
+.btnDark:hover {
+  background: #333;
+}
+
+.inlineActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 40px;
 }

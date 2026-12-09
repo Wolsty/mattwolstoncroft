@@ -50,7 +50,8 @@ export function CommandPalette() {
       open={open}
       onOpenChange={setOpen}
       label="Command menu"
-      className="fixed inset-0 z-50"
+      className="portfolio fixed inset-0 z-50"
+      style={{ background: "transparent" }}
     >
       {/* Backdrop */}
       <div

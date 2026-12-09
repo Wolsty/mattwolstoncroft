@@ -1,7 +1,9 @@
 "use client";
 
-import Link from "next/link";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { editorialFont } from "@/lib/fonts";
+import { Chips, ContactBand, Hero, TopNav, type NavLink } from "@/components/editorial/Editorial";
+import s from "@/components/editorial/editorial.module.css";
 
 export type CaseStudyMeta = {
   title: string;
@@ -11,102 +13,59 @@ export type CaseStudyMeta = {
 
 export type CaseStudyShellProps = {
   meta: CaseStudyMeta;
-  /** Pre-metadata hero element; typically a Figure. */
+  /** Hero element under the title; typically a Figure. */
   hero: ReactNode;
   children: ReactNode;
   backHref?: string;
   backLabel?: string;
 };
 
-export function CaseStudyShell({
-  meta,
-  hero,
-  children,
-  backHref = "/",
-  backLabel = "Back",
-}: CaseStudyShellProps) {
-  const [solid, setSolid] = useState(false);
+const slug = (t: string) =>
+  t
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "")
+    .slice(0, 48);
+
+/**
+ * Case-study template in the editorial look: sticky bar with the name and the
+ * page's section links (built from its h2s), a grid hero with the title, the
+ * hero figure, a reading column, and the dark contact band.
+ */
+export function CaseStudyShell({ meta, hero, children, backHref = "/", backLabel = "All work" }: CaseStudyShellProps) {
+  const body = useRef<HTMLDivElement>(null);
+  const [sections, setSections] = useState<NavLink[]>([]);
 
   useEffect(() => {
-    const onScroll = () => setSolid(window.scrollY > 80);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    const hs = Array.from(body.current?.querySelectorAll("h2") ?? []);
+    const links = hs.map((h) => {
+      if (!h.id) h.id = slug(h.textContent ?? "");
+      return { href: `#${h.id}`, label: (h.textContent ?? "").replace(/^Decision \d+:\s*/, "") };
+    });
+    setSections(links.filter((l) => l.label.length <= 28).slice(0, 7));
   }, []);
 
+  const eyebrow = meta.status ? `${meta.status} · Case study` : "Case study";
+
   return (
-    <>
-      <MiniHeader title={meta.title} status={meta.status} solid={solid} backHref={backHref} backLabel={backLabel} />
-      <main
-        id="main"
-        className="mx-auto w-full max-w-content px-6 md:px-10 pb-24"
-      >
-        <article>
-          {/* Title block */}
-          <header className="pt-28 md:pt-36">
-            <h1
-              className="font-display"
-              style={{ fontSize: "var(--type-h1)", lineHeight: 1.05 }}
-            >
-              {meta.title}
-            </h1>
-            <div className="mt-6">
-              <p className="meta rule-top pt-3 flex flex-wrap gap-x-3 gap-y-1">
-                {meta.metadata.map((item, i) => (
-                  <span key={i} className="whitespace-nowrap">
-                    {item}
-                    {i < meta.metadata.length - 1 ? (
-                      <span aria-hidden className="pl-3">·</span>
-                    ) : null}
-                  </span>
-                ))}
-              </p>
-            </div>
-          </header>
-
-          {/* Hero */}
-          <section className="my-[var(--block-gap)]">{hero}</section>
-
-          {/* Body */}
-          <div className="case-body max-w-prose font-body" style={{ lineHeight: "var(--lead-prose)" }}>
+    <div className={`portfolio ${s.root} ${editorialFont.variable}`}>
+      <TopNav nav={sections} aside={{ href: backHref, label: `← ${backLabel === "Back" ? "All work" : backLabel}` }} />
+      <main id="main">
+        <Hero compact eyebrow={eyebrow} eyebrowIcon="book" title={meta.title}>
+          <Chips items={meta.metadata.filter((m) => m !== meta.status)} />
+        </Hero>
+        <div className={s.container}>
+          <div>{hero}</div>
+          <article ref={body} className="case-body" style={{ padding: "48px 0 120px" }}>
             {children}
-          </div>
-        </article>
-      </main>
-    </>
-  );
-}
-
-function MiniHeader({
-  title,
-  status,
-  solid,
-  backHref,
-  backLabel,
-}: {
-  title: string;
-  status?: string;
-  solid: boolean;
-  backHref: string;
-  backLabel: string;
-}) {
-  return (
-    <div
-      className="fixed left-0 right-0 top-0 z-40 h-10 transition-colors"
-      style={{
-        background: solid ? "var(--bg)" : "transparent",
-        borderBottom: solid ? "1px solid var(--rule)" : "1px solid transparent",
-      }}
-    >
-      <div className="mx-auto flex h-full w-full max-w-content items-center justify-between px-6 md:px-10">
-        <Link href={backHref} className="link-underline meta" aria-label={`Back to ${backLabel}`}>
-          ← {backLabel}
-        </Link>
-        <div className="meta hidden sm:flex items-center gap-3">
-          <span style={{ color: "var(--fg)" }}>{title}</span>
-          {status ? <span>· {status}</span> : null}
+          </article>
         </div>
-      </div>
+      </main>
+      <ContactBand
+        title="Let's connect."
+        text="Open to conversations about AI product design, design leadership, and shipping AI features people trust."
+        links={[{ href: "/", label: "See all work" }]}
+      />
     </div>
   );
 }

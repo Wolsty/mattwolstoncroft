@@ -102,19 +102,17 @@ export function Icon({ name }: { name: IconName }) {
 
 /* ---------- Page ---------- */
 
-export function EditorialPage({
-  nav,
-  aside,
-  children,
-}: {
-  nav: { href: string; label: string }[];
-  aside?: { href: string; label: string };
-  children: ReactNode;
-}) {
+export type NavLink = { href: string; label: string };
+
+/** Sticky top bar: the name in BL Arctic (links home), section links, one aside link. */
+export function TopNav({ nav, aside }: { nav: NavLink[]; aside?: NavLink }) {
   return (
-    <div className={cx(s.root, editorialFont.variable)}>
-      <header className={s.nav}>
-        <div className={s.navInner}>
+    <header className={s.nav}>
+      <div className={s.navInner}>
+        <div className={s.navLeft}>
+          <Link href="/" className={cx("display", s.navName)}>
+            Matthew Wolstoncroft
+          </Link>
           <nav className={s.navLinks} aria-label="On this page">
             {nav.map((n) => (
               <a key={n.href} href={n.href}>
@@ -122,13 +120,21 @@ export function EditorialPage({
               </a>
             ))}
           </nav>
-          {aside ? (
-            <div className={s.navAside}>
-              <Link href={aside.href}>{aside.label} →</Link>
-            </div>
-          ) : null}
         </div>
-      </header>
+        {aside ? (
+          <div className={s.navAside}>
+            <Link href={aside.href}>{aside.label}</Link>
+          </div>
+        ) : null}
+      </div>
+    </header>
+  );
+}
+
+export function EditorialPage({ nav, aside, children }: { nav: NavLink[]; aside?: NavLink; children: ReactNode }) {
+  return (
+    <div className={cx("portfolio", s.root, editorialFont.variable)}>
+      <TopNav nav={nav} aside={aside} />
       <main id="main">{children}</main>
     </div>
   );
@@ -141,20 +147,26 @@ export function Hero({
   eyebrowIcon = "spark",
   title,
   lead,
+  name,
+  compact,
   children,
 }: {
   eyebrow: string;
   eyebrowIcon?: IconName;
   title: ReactNode;
   lead?: ReactNode;
+  /** Set the title in BL Arctic (the name). */
+  name?: boolean;
+  /** Shorter hero for case studies. */
+  compact?: boolean;
   children?: ReactNode;
 }) {
   return (
-    <section className={s.hero}>
+    <section className={cx(s.hero, compact && s.heroCompact)}>
       <div className={s.grid} aria-hidden />
       <div className={s.container}>
         <Eyebrow icon={eyebrowIcon}>{eyebrow}</Eyebrow>
-        <h1 className={s.h1}>{title}</h1>
+        <h1 className={cx(s.h1, name && "display", name && s.h1Name)}>{title}</h1>
         {lead ? <p className={s.lead}>{lead}</p> : null}
         {children}
       </div>
@@ -177,7 +189,7 @@ export function Chips({ items }: { items: string[] }) {
       {items.map((c, i) => (
         <span key={c} style={{ display: "inline-flex", gap: 12 }}>
           {c}
-          {i < items.length - 1 ? <span className={s.chipArrow}>→</span> : null}
+          {i < items.length - 1 ? <span className={s.chipArrow}>·</span> : null}
         </span>
       ))}
     </p>

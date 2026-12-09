@@ -10,9 +10,9 @@ export function Footer() {
   const pathname = usePathname();
 
   // The family tree is shared with family, not portfolio visitors: it has its own footer.
-  if (pathname === "/family" || pathname?.startsWith("/family/")) return null;
-  // The editorial pages (offer and LabNotes) end in their own dark contact band.
-  if (pathname === "/work-with-me" || pathname === "/labnotes") return null;
+  // Portfolio pages end in their own dark contact band (editorial layout), and the
+  // family tree has its own footer. Only the Atlas keeps this one.
+  if (!pathname?.startsWith("/atlas")) return null;
 
   const openCmdK = () => {
     window.dispatchEvent(new Event("cmdk:open"));
