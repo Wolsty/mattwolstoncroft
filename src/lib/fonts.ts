@@ -1,4 +1,4 @@
-import { EB_Garamond } from "next/font/google";
+import { EB_Garamond, Nunito } from "next/font/google";
 import localFont from "next/font/local";
 
 /**
@@ -39,4 +39,15 @@ export const headingFont = EB_Garamond({
   variable: "--font-heading",
   display: "swap",
   fallback: ["Garamond", "Georgia", "Times New Roman", "serif"],
+});
+
+/**
+ * Nunito: the face for the public offer and LabNotes pages, which use their
+ * own light editorial layout (src/components/editorial).
+ */
+export const editorialFont = Nunito({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-editorial",
+  display: "swap",
 });
