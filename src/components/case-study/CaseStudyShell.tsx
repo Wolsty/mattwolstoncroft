@@ -40,7 +40,9 @@ export function CaseStudyShell({ meta, hero, children, backHref = "/", backLabel
     const hs = Array.from(body.current?.querySelectorAll("h2") ?? []);
     const links = hs.map((h) => {
       if (!h.id) h.id = slug(h.textContent ?? "");
-      return { href: `#${h.id}`, label: (h.textContent ?? "").replace(/^Decision \d+:\s*/, "") };
+      let label = (h.textContent ?? "").replace(/^Decision \d+:\s*/, "");
+      if (label.length > 28 && label.includes(":")) label = label.split(":")[0];
+      return { href: `#${h.id}`, label };
     });
     setSections(links.filter((l) => l.label.length <= 28).slice(0, 7));
   }, []);

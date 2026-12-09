@@ -56,7 +56,7 @@ const WORK: CardItem[] = [
     kicker: "2026–Present · Senior UX Manager",
     tag: "Generative AI",
     text: "Embedding generative AI as a core differentiator of a content platform without reducing the experience to “here's a button that generates stuff.”",
-    image: { src: "/images/case-studies/cengage/adapt-content.png", alt: "Cengage Content Studio: side-by-side Adapt Content view." },
+    image: { src: "/images/case-studies/cengage/agui-refine.png", alt: "Content Studio pilot: chat on the left, an exit ticket on a print-preview canvas on the right." },
   },
   {
     href: "/seekwell",
