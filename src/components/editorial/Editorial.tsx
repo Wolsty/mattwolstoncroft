@@ -373,8 +373,8 @@ export function ContactBand({
         <Image
           src="/images/matt-headshot.jpg"
           alt="Matthew Wolstoncroft"
-          width={160}
-          height={160}
+          width={240}
+          height={240}
           className={s.avatar}
         />
         <H2>{title}</H2>

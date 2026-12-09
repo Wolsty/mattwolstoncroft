@@ -21,6 +21,7 @@ export default function CengagePage() {
           "Senior UX Manager",
           "Higher-Ed Adaptive Learning",
           "React Magma 3 · GenAI",
+          "AG-UI creation (Pilot)",
           "In Production (Beta)",
         ],
       }}
@@ -289,6 +290,65 @@ export default function CengagePage() {
         higher-ed publishers to treat generative AI as a content-layer
         primitive rather than a feature release.
       </p>
+
+      <h2 className="font-heading mt-[var(--block-gap)]">Next: creating in conversation (Pilot)</h2>
+      <p>
+        The newest version of Content Studio is in pilot now. It doesn&apos;t
+        replace the adaptation work above. It adds a second way in: an AG-UI
+        experience where a teacher creates an activity by talking with an
+        agent, then refines it the same way, while the activity updates live
+        beside the conversation.
+      </p>
+      <p>
+        The interaction model takes its cues from tools like Figma Make and
+        Claude: describe what you want, watch it get built, then steer it in
+        plain language. What those tools don&apos;t know is the classroom, so
+        we built that in:
+      </p>
+      <ul className="list-disc pl-6 mt-4 space-y-3">
+        <li>
+          <strong>Standards alignment built in:</strong> every activity and
+          every item is tied to a state standard, chosen up front and kept
+          visible on each question.
+        </li>
+        <li>
+          <strong>Rigor controls:</strong> the teacher sets Depth of Knowledge
+          for the activity and can change it per question, so &ldquo;make it
+          harder&rdquo; is a setting, not a guess.
+        </li>
+        <li>
+          <strong>Structured start, open conversation:</strong> activity type,
+          aligned content, item types, rigor and question count sit above a
+          free-text prompt, so a teacher can be as specific or as loose as
+          they like.
+        </li>
+        <li>
+          <strong>Refinement in place:</strong> ask for a change to one
+          question and only that item changes. Per-item controls swap the item
+          type, standard or rigor and regenerate the numbers without starting
+          over.
+        </li>
+        <li>
+          <strong>Classroom outputs:</strong> an answer key, shuffle, a
+          printable worksheet, and recent drafts saved automatically.
+        </li>
+      </ul>
+      <Figure
+        src="/images/case-studies/cengage/agui-create.png"
+        alt="Content Studio pilot, create step: activity type, aligned standard, item type and rigor selectors above a free-text prompt, with recent drafts below."
+        caption="Create: activity type, standard, item types and rigor are set up front, with a free-text prompt for everything else. Recent drafts are saved automatically."
+        width={2560}
+        height={1916}
+        wide
+      />
+      <Figure
+        src="/images/case-studies/cengage/agui-refine.png"
+        alt="Content Studio pilot, refine step: the chat on the left and a print-preview canvas on the right showing an exit ticket, its answer key page, and a selected question with its own toolbar."
+        caption="Refine: the conversation stays on the left while the activity updates on a print-preview canvas, with the answer key, per-question controls and a record of what changed. Design direction for the next pilot iteration."
+        width={3200}
+        height={2000}
+        wide
+      />
 
       <h2 className="font-heading mt-[var(--block-gap)]">Reflection</h2>
       <p>

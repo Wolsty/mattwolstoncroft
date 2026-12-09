@@ -11,7 +11,7 @@
   --ink-55: rgba(0, 0, 0, 0.55);
   --ink-40: rgba(0, 0, 0, 0.4);
   --line: rgba(0, 0, 0, 0.1);
-  --red: #e7000b;
+  --red: #737373;
   --gray-band: #fafafa;
   --charcoal: #262626;
   --night: #171717;
@@ -790,8 +790,8 @@ a.card:hover {
 
 .avatar {
   display: block;
-  width: 80px;
-  height: 80px;
+  width: 120px;
+  height: 120px;
   border-radius: 50%;
   object-fit: cover;
   margin: 8px 0 28px;
