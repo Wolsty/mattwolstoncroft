@@ -361,6 +361,7 @@
   display: grid;
   grid-template-columns: 24px 1fr;
   column-gap: 16px;
+  align-content: start;
 }
 
 .pointIcon {
