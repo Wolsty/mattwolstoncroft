@@ -8,7 +8,7 @@ import { PrevNext } from "@/components/case-study/PrevNext";
 export const metadata: Metadata = {
   title: "LabNotes.ai",
   description:
-    "An AI tutor maximally helpful to a single student is often actively harmful to their learning. LabNotes.ai is the platform I built to resolve that.",
+    "An AI tutor maximally helpful to a single student is often actively harmful to their learning. LabNotes.ai resolves that by putting the instructor in control of how much the tutor helps.",
 };
 
 export default function LabNotesPage() {
@@ -41,11 +41,10 @@ export default function LabNotesPage() {
       <h2 className="font-heading mt-0">Context</h2>
       <p>
         LabNotes.ai is an AI-powered tutoring and homework platform for
-        higher-ed STEM. I co-founded it with Dr. Rebecca Coates, an associate
-        professor of chemistry with a PhD in physical chemistry from the
-        University of Utah and fourteen years of classroom teaching behind
-        her. Becky has been at the front of the room while generative AI
-        quietly rewrote what homework meant in her course.
+        higher-ed STEM. I co-founded it with a chemistry professor at Carroll
+        College who has fourteen years of classroom teaching behind her.
+        She has been at the front of the room while generative AI quietly
+        rewrote what homework meant in her course.
       </p>
       <p>
         She started seeing it a couple of years ago: homework that was
@@ -56,7 +55,7 @@ export default function LabNotesPage() {
         walls.
       </p>
       <p>
-        Becky&apos;s frame was different. Preventing students from using AI
+        My co-founder&apos;s frame was different. Preventing students from using AI
         is a losing battle, and it doesn&apos;t prepare them for a world
         where these tools are everywhere. The real question is not how to
         stop students from using AI. It is how to make AI actually help them
@@ -227,27 +226,33 @@ export default function LabNotesPage() {
         make:
       </p>
 
-      <DecisionBlock heading="Decision 1: We don't give the student the answer, ever">
+      <DecisionBlock heading="Decision 1: The instructor decides how much the tutor helps">
         <p>
-          Not on the third try. Not on the tenth. Not when they say &ldquo;I
-          give up.&rdquo; This is the most-debated product decision we&apos;ve
-          made, and it comes up in every user interview.
+          Every AI tutor makes one call over and over: how much help is too
+          much? Most products make it for the professor, with a single
+          setting baked into the model. We gave that call back to the person
+          responsible for the course.
         </p>
         <p>
-          The easy version of this product gives answers when frustration
-          crosses a threshold. We deliberately built the opposite: when a
-          student is truly stuck, the tutor offers to decompose the problem
-          into smaller pieces or route the student to the relevant section of
-          the course material, but the final reasoning step always belongs
-          to the student. Faculty can see when that&apos;s happening and
-          intervene if a student is stuck for genuinely structural reasons.
+          On every assignment the instructor sets three things. The{" "}
+          <strong>AI level</strong> (Low, Medium or High) decides how much
+          the tutor is allowed to scaffold. The <strong>hint budget</strong>{" "}
+          caps how many hints a student can draw on each problem. And{" "}
+          <strong>milestone grading</strong> (Lenient, Standard or Strict)
+          decides how much understanding a student has to show before the
+          tutor credits a step. A low-stakes practice set can be generous; a
+          graded problem set before an exam can be strict. The tutor never
+          decides on its own to do the student&apos;s thinking for them: when
+          a student keeps struggling, it moves from questioning to explaining,
+          but only within the limits the instructor set.
         </p>
         <p>
-          What I gave up: short-term student satisfaction, some conversion.
+          What I gave up: a simpler product with one opinionated default.
           What I gained: the only thing that makes the product defensible to
-          a professor. Without this call, LabNotes.ai is a slightly more
-          polished ChatGPT, and professors would correctly refuse to put it
-          in their syllabus.
+          a professor. Help and grading are separate controls because they
+          are separate decisions, and the instructor owns both. Without that,
+          LabNotes.ai is a slightly more polished ChatGPT, and professors
+          would correctly refuse to put it in their syllabus.
         </p>
       </DecisionBlock>
 
@@ -392,7 +397,7 @@ export default function LabNotesPage() {
 
       <p>
         I built the AI experience layer end-to-end: prompt chains, retrieval,
-        escalation logic, and the full front-end surface. Becky brought the
+        escalation logic, and the full front-end surface. My co-founder brought the
         pedagogical spine: the problem sets, the escalation decisions
         grounded in fourteen years of watching where students actually get
         stuck, and the faculty network that pressure-tested our product

@@ -81,10 +81,10 @@ export default function WorkWithMe() {
 
       <h2 className={`font-heading ${gap}`}>Proof</h2>
       <p>
-        I co-founded <Link href="/labnotes" className="underline">LabNotes.ai</Link>, an AI tutor for college chemistry that has
-        to stay helpful without doing the student&apos;s thinking for them. I designed and built the AI experience end to end:
-        the student tutor, a separate grading model, the faculty insights dashboards and an assistant for professors. It ran in
-        a live course this fall.
+        I co-founded <Link href="/labnotes" className="underline">LabNotes.ai</Link>, an AI tutor for college chemistry where the
+        instructor controls how much help the tutor gives, assignment by assignment. I designed and built the AI experience end
+        to end: the instructor controls, the student tutor, a separate grading model, the faculty insights dashboards and an
+        assistant for professors. It ran in a live college course this fall.
       </p>
       <p>
         <Link href="/llm-judge" className="underline">Teaching a machine to grade fairly</Link> is the engineering side: how the
@@ -105,7 +105,8 @@ export default function WorkWithMe() {
           of users within two weeks.
         </li>
         <li>
-          <strong>Starting at $7,500 a month.</strong> I take one client at a time so the work gets real attention.
+          <strong>$8,500 a month</strong> for the retainer, or <strong>$175 an hour</strong> for shorter projects. I take one
+          client at a time so the work gets real attention.
         </li>
       </ul>
 
