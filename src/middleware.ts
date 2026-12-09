@@ -65,8 +65,8 @@ export const config = {
   matcher: [
     // Everything except: _next internals, favicon, static folders, login page,
     // the auth API routes, and the intentionally public pages: the shareable
-    // readout (/seekwell/weekly-readout), the offer page (/work-with-me) and the
-    // two LabNotes case studies it links to (/labnotes, /llm-judge).
-    "/((?!_next/static|_next/image|favicon.ico|images/|fonts/|login|api/auth|seekwell/weekly-readout|work-with-me|labnotes|llm-judge).*)",
+    // readout (/seekwell/weekly-readout) and /llm-judge. The offer page and
+    // /labnotes are behind the site password for now (Dec 2026).
+    "/((?!_next/static|_next/image|favicon.ico|images/|fonts/|login|api/auth|seekwell/weekly-readout|llm-judge).*)",
   ],
 };
