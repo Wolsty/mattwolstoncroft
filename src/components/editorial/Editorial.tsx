@@ -356,6 +356,13 @@ export function ContactBand({
     <section id="contact" className={cx(s.section, s.night)}>
       <div className={s.container}>
         <Eyebrow icon="chat">{eyebrow}</Eyebrow>
+        <Image
+          src="/images/matt-headshot.jpg"
+          alt="Matthew Wolstoncroft"
+          width={160}
+          height={160}
+          className={s.avatar}
+        />
         <H2>{title}</H2>
         <Intro>{text}</Intro>
         <div className={s.actions}>

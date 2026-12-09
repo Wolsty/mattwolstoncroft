@@ -757,3 +757,12 @@ a.card:hover {
 .footer a:hover {
   color: rgba(255, 255, 255, 0.8);
 }
+
+.avatar {
+  display: block;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin: 8px 0 28px;
+}
