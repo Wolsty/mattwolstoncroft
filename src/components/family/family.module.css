@@ -1027,15 +1027,6 @@
   z-index: 0;
 }
 .root .header > * { position: relative; z-index: 1; }
-.root .title,
-.root .loginTitle {
-  font-family: var(--font-editorial), ui-sans-serif, sans-serif;
-  font-weight: 500;
-  font-size: clamp(2.5rem, 5.6vw, 4.75rem);
-  line-height: 1;
-  letter-spacing: -0.03em;
-}
-.root .loginTitle { font-size: clamp(2.25rem, 7vw, 3.5rem); }
 .root .intro { color: rgba(0, 0, 0, 0.62); }
 .root .viewerLabel { font-variant-caps: normal; letter-spacing: 0.01em; font-size: 0.8125rem; }
 .root .topbar { border-bottom-color: rgba(0, 0, 0, 0.08); }
@@ -1043,3 +1034,99 @@
 .root .primary { font-family: var(--font-editorial), ui-sans-serif, sans-serif; font-weight: 600; font-size: 0.9375rem; }
 .root .secondary { font-family: var(--font-editorial), ui-sans-serif, sans-serif; font-weight: 500; font-size: 0.9375rem; }
 .root .login { background: #fff; }
+
+/* ---------- Design review pass (Dec 2026) ----------
+   Lighter type, a clear hierarchy (title > section > family line > person),
+   no faux italics or tracked small caps, quieter cards and tags. */
+
+/* Hierarchy */
+.root .title {
+  font-family: var(--font-editorial), ui-sans-serif, sans-serif;
+  font-weight: 400;
+  font-size: clamp(2.25rem, 4.4vw, 3.75rem);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  color: #111;
+}
+.root .loginTitle {
+  font-family: var(--font-editorial), ui-sans-serif, sans-serif;
+  font-weight: 400;
+  font-size: clamp(2rem, 6vw, 3rem);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+.root .intro { font-size: clamp(1rem, 1.3vw, 1.125rem); line-height: 1.55; max-width: 36em; }
+.root .blockTitle { font-size: clamp(1.5rem, 2.2vw, 1.875rem); font-weight: 400; letter-spacing: -0.02em; line-height: 1.15; }
+.root .colTitle { font-size: 1.1875rem; font-weight: 500; letter-spacing: -0.01em; }
+.root .groupTitle { font-size: 1rem; font-weight: 600; letter-spacing: -0.005em; }
+.root .welcomeTitle { font-size: 1.1875rem; font-weight: 500; }
+.root .panelName { font-size: clamp(1.5rem, 2vw, 1.75rem); font-weight: 400; letter-spacing: -0.02em; line-height: 1.12; }
+.root .panelYears { font-size: 1rem; color: rgba(0, 0, 0, 0.62); }
+.root .sectionTitle { font-size: 0.875rem; font-weight: 600; letter-spacing: 0; color: #111; }
+.root .dialogTitle { font-weight: 400; letter-spacing: -0.015em; }
+
+/* Names: regular weight, ink color; meta stays small and grey */
+.root .personName { font-weight: 400; font-size: 0.9375rem; line-height: 1.25; color: #111; }
+.root .ghostTitle { font-weight: 400; }
+.root .searchName, .root .chipName, .root .pathName, .root .pathYou { font-weight: 400; }
+.root .personMeta { font-size: 0.75rem; color: rgba(0, 0, 0, 0.5); }
+
+/* No faux italics: Nunito ships no italic here */
+.root .rel {
+  font-style: normal;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.005em;
+  margin-top: 4px;
+}
+.root .personMaiden, .root .panelMaiden { font-style: normal; font-size: 0.75rem; color: rgba(0, 0, 0, 0.5); }
+.root .panelMaiden { font-size: 0.9375rem; }
+.root .unitLabel, .root .amp, .root .memoryBy, .root .answer footer, .root .dialogQuestion { font-style: normal; }
+.root .unitLabel { font-size: 0.6875rem; color: rgba(0, 0, 0, 0.45); }
+.root .amp { font-size: 0.75rem; color: rgba(0, 0, 0, 0.4); }
+.root .memoryBy, .root .answer footer { font-size: 0.75rem; color: rgba(0, 0, 0, 0.5); }
+
+/* Labels: sentence case, no tracking */
+.root .railName, .root .colSide, .root .eyebrow, .root .label, .root .viewerLabel {
+  font-variant-caps: normal;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.75rem;
+}
+.root .railName { color: rgba(0, 0, 0, 0.55); font-weight: 500; }
+.root .colSide { font-weight: 600; }
+.root .label { color: rgba(0, 0, 0, 0.6); font-weight: 500; }
+
+/* Tags: soft pills */
+.root .tag {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  border: 0;
+  background: #f2f2f3;
+  color: rgba(0, 0, 0, 0.6);
+  padding: 1px 7px;
+}
+.root .tagYou { background: #171717; color: #fff; }
+
+/* Gaps: numbers in the page face, quieter */
+.root .gapNum {
+  font-family: var(--font-editorial), ui-sans-serif, sans-serif;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: rgba(0, 0, 0, 0.35);
+  font-variant-numeric: tabular-nums;
+  padding-top: 3px;
+}
+.root .gap { grid-template-columns: 32px minmax(0, 1fr); }
+.root .gapQ { font-size: 1.0625rem; font-weight: 400; line-height: 1.45; color: #111; }
+
+/* Cards: hairline borders, softer lift */
+.root .unit, .root .personStandalone, .root .reviewItem, .root .welcome {
+  border-color: rgba(0, 0, 0, 0.08);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+.root .person:hover { background: #fafafa; }
+.root .story { color: rgba(0, 0, 0, 0.72); line-height: 1.55; }
+.root .block { border-top-color: rgba(0, 0, 0, 0.08); padding-top: 40px; }
