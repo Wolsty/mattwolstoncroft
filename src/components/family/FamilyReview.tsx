@@ -42,7 +42,7 @@ export function FamilyReview({ data }: { data: FamilyData }) {
     if (res.ok) await load();
   };
 
-  if (owner === null) return <main className={styles.review}><p className="meta">Loading…</p></main>;
+  if (owner === null) return <main className={`portfolio ${styles.root} ${styles.review}`}><p className="meta">Loading…</p></main>;
   if (!owner) return <OwnerSignIn onDone={load} />;
   if (!state) return null;
 
@@ -62,7 +62,7 @@ export function FamilyReview({ data }: { data: FamilyData }) {
       .join(" ");
 
   return (
-    <main className={styles.review}>
+    <main className={`portfolio ${styles.root} ${styles.review}`}>
       <p className="meta">
         <a className="link-underline" href="/family">
           ← Back to the tree
@@ -194,7 +194,7 @@ function OwnerSignIn({ onDone }: { onDone: () => void }) {
     else setError(res.status === 401 ? "Wrong password." : "FAMILY_EDIT_PASSWORD isn’t set.");
   };
   return (
-    <main className={styles.login}>
+    <main className={`portfolio ${styles.root} ${styles.login}`}>
       <form className={styles.loginCard} onSubmit={submit}>
         <h1 className={styles.reviewTitle}>Review</h1>
         <p className={styles.intro}>Only Matthew can approve what family send in.</p>

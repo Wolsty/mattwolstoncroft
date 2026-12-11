@@ -995,3 +995,51 @@
   display: block;
   margin: 8px auto 0;
 }
+
+/* ---------- Portfolio look (Dec 2026) ----------
+   The tree now sits inside `.portfolio` (globals.css): white ground, Nunito,
+   grey accent, like the rest of mattwolstoncroft.com. Lineage colors stay. */
+.root {
+  --font-sans: var(--font-editorial), ui-sans-serif, system-ui, sans-serif;
+  --card-r: 8px;
+  min-height: 100vh;
+  background: #fff;
+}
+:global(body):has(.root) { background: #fff; }
+
+.root .header {
+  position: relative;
+  padding-top: clamp(48px, 9vh, 104px);
+  padding-bottom: 8px;
+  margin-bottom: 40px;
+}
+.root .header::before {
+  content: "";
+  position: absolute;
+  inset: 0 calc(-1 * clamp(16px, 4vw, 48px));
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(0, 0, 0, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.045) 1px, transparent 1px);
+  background-size: 100px 100px;
+  -webkit-mask-image: radial-gradient(ellipse at 30% 55%, #000 25%, transparent 80%);
+  mask-image: radial-gradient(ellipse at 30% 55%, #000 25%, transparent 80%);
+  z-index: 0;
+}
+.root .header > * { position: relative; z-index: 1; }
+.root .title,
+.root .loginTitle {
+  font-family: var(--font-editorial), ui-sans-serif, sans-serif;
+  font-weight: 500;
+  font-size: clamp(2.5rem, 5.6vw, 4.75rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.root .loginTitle { font-size: clamp(2.25rem, 7vw, 3.5rem); }
+.root .intro { color: rgba(0, 0, 0, 0.62); }
+.root .viewerLabel { font-variant-caps: normal; letter-spacing: 0.01em; font-size: 0.8125rem; }
+.root .topbar { border-bottom-color: rgba(0, 0, 0, 0.08); }
+.root .welcome { border-left-width: 1px; border-radius: var(--card-r); background: #fafafa; }
+.root .primary { font-family: var(--font-editorial), ui-sans-serif, sans-serif; font-weight: 600; font-size: 0.9375rem; }
+.root .secondary { font-family: var(--font-editorial), ui-sans-serif, sans-serif; font-weight: 500; font-size: 0.9375rem; }
+.root .login { background: #fff; }

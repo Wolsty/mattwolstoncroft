@@ -38,10 +38,10 @@ export function FamilyLogin() {
   };
 
   return (
-    <main className={styles.login}>
+    <main className={`portfolio ${styles.root} ${styles.login}`}>
       <form className={styles.loginCard} onSubmit={onSubmit}>
         <p className="meta">Family · shared privately</p>
-        <h1 className={`display ${styles.loginTitle}`}>The Wolstoncroft–Specht Family</h1>
+        <h1 className={styles.loginTitle}>The Wolstoncroft–Specht Family</h1>
         <p className={styles.intro}>Four family lines, from Lancashire, Hungary, Germany, Belgium and Italy, that met east of Pittsburgh.</p>
         <label htmlFor="family-password" className={styles.label}>
           Family password

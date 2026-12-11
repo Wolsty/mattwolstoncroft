@@ -21,7 +21,7 @@ export function Header({ viewerKnown }: { viewerKnown: boolean }) {
         )}
       </div>
       <header className={styles.header}>
-        <h1 className={`display ${styles.title}`}>{data.meta.title}</h1>
+        <h1 className={styles.title}>{data.meta.title}</h1>
         <p className={styles.intro}>{data.meta.intro}</p>
         {!viewerKnown && <Welcome />}
       </header>

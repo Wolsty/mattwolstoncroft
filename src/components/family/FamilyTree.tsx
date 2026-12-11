@@ -197,6 +197,7 @@ export function FamilyTree({ data, initial }: { data: FamilyData; initial: Publi
 
   return (
     <Ctx.Provider value={ctx}>
+      <div className={`portfolio ${styles.root}`}>
       <div className={styles.page}>
         <Header viewerKnown={viewerKnown} />
         <div className={styles.workspace}>
@@ -218,6 +219,7 @@ export function FamilyTree({ data, initial }: { data: FamilyData; initial: Publi
       </div>
       {contribute && <ContributeDialog opts={contribute} onClose={() => setContribute(null)} onSent={onSent} />}
       {photos && <Lightbox items={photos.items} index={photos.index} onClose={() => setPhotos(null)} />}
+      </div>
     </Ctx.Provider>
   );
 }
